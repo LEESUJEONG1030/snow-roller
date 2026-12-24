@@ -2,7 +2,9 @@
 
 Claude 데스크톱 앱의 Code 탭 입력창 위에 눈밭을 깔고, 마우스로 눈덩이를 굴려 눈사람을 만드는 작은 놀이입니다.
 
-<!-- 녹화 영상(GIF)을 이 자리에 넣으세요: ![눈사람 만들기](demo.gif) -->
+![눈덩이 두 개를 굴려 쌓아 눈사람을 완성하는 모습](demo.gif)
+
+영상 뒤쪽의 트리와 모닥불 배경은 [winter-night](https://github.com/honeydogmusic/claude-winter-night)이며, 이 저장소에는 들어 있지 않습니다.
 
 ## 노는 방법
 
