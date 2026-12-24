@@ -28,7 +28,7 @@ export default function Snow(saved: Man | null, surface: ClientSurface<{ game: G
         redraw()
       }
     })
-    surface.every(400, () => refill(game) && redraw())
+    surface.every(1000, () => refill(game) && redraw())
   }
   const { columns, rows } = surface
 
@@ -49,6 +49,18 @@ export default function Snow(saved: Man | null, surface: ClientSurface<{ game: G
   const dot = (x: number, y: number, size: number, color: string) =>
     rect(x - (size * RATIO) / 2, y - size / 2, size * RATIO, size, color)
 
+  // 높이가 같은 이웃 구간을 한 덩어리로 그려 상자 수를 줄인다
+  const drifts: { from: number; to: number; h: number }[] = []
+  for (let i = 0; i < Math.ceil(columns / SEG); i++) {
+    const h = Math.round((0.12 + (game.snow[i] ?? 1) * (0.42 + 0.08 * Math.sin(i * 0.2))) * 20) / 20
+    const before = drifts.at(-1)
+    if (before?.h === h) {
+      before.to = i + 1
+    } else {
+      drifts.push({ from: i, to: i + 1, h })
+    }
+  }
+
   const { ball, man } = game
   const manX = man === null ? 0 : Math.min(man.x, columns)
   const at = centers(man?.radii ?? [], rows)
@@ -57,10 +69,10 @@ export default function Snow(saved: Man | null, surface: ClientSurface<{ game: G
 
   return (
     <Box width="100%" height="100%" overflow="hidden">
-      {Array.from({ length: Math.ceil(columns / SEG) }, (_, i) => {
-        const h = 0.12 + (game.snow[i] ?? 1) * (0.42 + 0.08 * Math.sin(i * 0.7))
-        return [rect(i * SEG, rows - h, SEG, h, '#c3d5ea'), rect(i * SEG, rows - h, SEG, 0.12, '#f5f9ff')]
-      })}
+      {drifts.map(({ from, to, h }) => [
+        rect(from * SEG, rows - h, (to - from) * SEG, h, '#c3d5ea'),
+        rect(from * SEG, rows - h, (to - from) * SEG, 0.12, '#f5f9ff'),
+      ])}
       {man?.radii.map((r, i) => snowball(manX, at[i] ?? 0, r))}
       {isDone(game) && [
         // 팔, 단추, 목도리, 얼굴, 모자

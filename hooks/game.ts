@@ -10,7 +10,7 @@ export const SEG = 2
 const START_R = 0.2
 const MIN_R = 0.35
 const GROWTH = 0.03
-const REFILL = 0.04
+const REFILL = 0.1
 
 export type Ball = { x: number; y: number; r: number; turn: number; isHeld: boolean }
 /** 땅에 세운 눈사람: 가로 위치와 아래부터의 눈덩이 반지름 */
